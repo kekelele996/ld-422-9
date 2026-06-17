@@ -31,8 +31,18 @@ export const StorageCondition = {
   Ventilated: "Ventilated"
 } as const;
 
+export const ExpenseCategory = {
+  Equipment: "Equipment",
+  Consumables: "Consumables",
+  Testing: "Testing",
+  Service: "Service",
+  Travel: "Travel",
+  Other: "Other"
+} as const;
+
 export type ProjectStatusValue = (typeof ProjectStatus)[keyof typeof ProjectStatus];
 export type ReviewStatusValue = (typeof ReviewStatus)[keyof typeof ReviewStatus];
 export type HazardLevelValue = (typeof HazardLevel)[keyof typeof HazardLevel];
 export type StorageConditionValue = (typeof StorageCondition)[keyof typeof StorageCondition];
+export type ExpenseCategoryValue = (typeof ExpenseCategory)[keyof typeof ExpenseCategory];
 export type UserRole = "Admin" | "PI" | "SubPI" | "Researcher" | "Student";

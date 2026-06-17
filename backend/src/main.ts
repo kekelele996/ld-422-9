@@ -6,6 +6,7 @@ import { experimentRoutes } from "./routes/experiment.routes.ts";
 import { reagentRoutes } from "./routes/reagent.routes.ts";
 import { reagentUsageRoutes } from "./routes/reagentUsage.routes.ts";
 import { memberRoutes } from "./routes/member.routes.ts";
+import { expenseRoutes } from "./routes/expense.routes.ts";
 import { authMiddleware } from "./middlewares/auth.middleware.ts";
 import { requestLoggerMiddleware } from "./middlewares/requestLogger.middleware.ts";
 import { errorHandlerMiddleware } from "./middlewares/errorHandler.middleware.ts";
@@ -44,6 +45,7 @@ const server = createServer(async (req, res) => {
       memberRoutes(method, path, url.searchParams) ??
       projectRoutes(method, path, url.searchParams, user as never, body) ??
       experimentRoutes(method, path, url.searchParams, user as never, body) ??
+      expenseRoutes(method, path, url.searchParams, user as never, body) ??
       reagentUsageRoutes(method, path, url.searchParams, user as never, body) ??
       reagentRoutes(method, path, url.searchParams, user as never, body);
 

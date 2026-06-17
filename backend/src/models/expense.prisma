@@ -1,0 +1,10 @@
+model ExpenseRecord {
+  id String @id
+  projectId String
+  category String
+  amount Float
+  description String
+  date DateTime
+  operatorId String
+  receiptUrl String?
+}

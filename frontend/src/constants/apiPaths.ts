@@ -5,5 +5,6 @@ export const API_PATHS = {
   reagents: "/reagents",
   reagentUsages: "/reagent-usages",
   members: "/members",
-  auditLogs: "/audit-logs"
+  auditLogs: "/audit-logs",
+  expenses: "/expenses"
 } as const;

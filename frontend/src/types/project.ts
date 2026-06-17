@@ -1,4 +1,28 @@
-import type { ProjectStatus } from "./enums";
+import type { ExpenseCategory, ProjectStatus } from "./enums";
+
+export type ExpenseRecord = {
+  id: string;
+  projectId: string;
+  category: ExpenseCategory;
+  amount: number;
+  description: string;
+  date: string;
+  operatorId: string;
+  receiptUrl?: string;
+};
+
+export type ExpenseSummaryItem = {
+  category: ExpenseCategory;
+  amount: number;
+  percentage: number;
+};
+
+export type ExpenseSummary = {
+  total: number;
+  count: number;
+  remaining: number;
+  byCategory: ExpenseSummaryItem[];
+};
 
 export type ResearchProject = {
   id: string;
@@ -12,4 +36,6 @@ export type ResearchProject = {
   status: ProjectStatus;
   totalBudget: number;
   usedBudget: number;
+  expenses?: ExpenseRecord[];
+  expenseSummary?: ExpenseSummary;
 };

@@ -1,5 +1,5 @@
-import { HazardLevel, ProjectStatus, ReviewStatus, StorageCondition } from "../../types/enums.ts";
-import type { AuditLog, ExperimentRecord, ProjectMember, Reagent, ReagentUsage, ResearchProject, User } from "../../types/interfaces.ts";
+import { ExpenseCategory, HazardLevel, ProjectStatus, ReviewStatus, StorageCondition } from "../../types/enums.ts";
+import type { AuditLog, ExperimentRecord, ExpenseRecord, ProjectMember, Reagent, ReagentUsage, ResearchProject, User } from "../../types/interfaces.ts";
 
 export const users: User[] = [
   { id: "u-admin", name: "平台管理员", role: "Admin" },
@@ -34,6 +34,21 @@ export const members: ProjectMember[] = [
   { id: "mb-001", projectId: "pr-immune", userId: "u-pi", role: "PI", joinedAt: "2026-01-15" },
   { id: "mb-002", projectId: "pr-immune", userId: "u-researcher", role: "Researcher", joinedAt: "2026-01-20" },
   { id: "mb-003", projectId: "pr-catalyst", userId: "u-student", role: "Student", joinedAt: "2025-10-08" }
+];
+
+export const expenseRecords: ExpenseRecord[] = [
+  { id: "exp-001", projectId: "pr-immune", category: ExpenseCategory.Equipment, amount: 125000, description: "流式细胞仪采购", date: "2026-02-10", operatorId: "u-pi", receiptUrl: "/receipts/flow-cytometer.pdf" },
+  { id: "exp-002", projectId: "pr-immune", category: ExpenseCategory.Consumables, amount: 45000, description: "抗体试剂盒采购", date: "2026-03-05", operatorId: "u-researcher" },
+  { id: "exp-003", projectId: "pr-immune", category: ExpenseCategory.Testing, amount: 85000, description: "基因测序服务", date: "2026-04-12", operatorId: "u-researcher", receiptUrl: "/receipts/sequencing.pdf" },
+  { id: "exp-004", projectId: "pr-immune", category: ExpenseCategory.Consumables, amount: 35000, description: "细胞培养耗材", date: "2026-05-08", operatorId: "u-student" },
+  { id: "exp-005", projectId: "pr-immune", category: ExpenseCategory.Travel, amount: 25000, description: "学术会议差旅费", date: "2026-05-20", operatorId: "u-pi" },
+  { id: "exp-006", projectId: "pr-catalyst", category: ExpenseCategory.Equipment, amount: 180000, description: "固定床反应装置", date: "2025-10-15", operatorId: "u-pi" },
+  { id: "exp-007", projectId: "pr-catalyst", category: ExpenseCategory.Consumables, amount: 95000, description: "催化剂原料采购", date: "2025-12-01", operatorId: "u-student" },
+  { id: "exp-008", projectId: "pr-catalyst", category: ExpenseCategory.Testing, amount: 120000, description: "原位表征测试", date: "2026-01-18", operatorId: "u-researcher" },
+  { id: "exp-009", projectId: "pr-catalyst", category: ExpenseCategory.Service, amount: 52000, description: "设备维护保养", date: "2026-03-25", operatorId: "u-pi" },
+  { id: "exp-010", projectId: "pr-catalyst", category: ExpenseCategory.Other, amount: 25000, description: "论文版面费", date: "2026-05-10", operatorId: "u-researcher" },
+  { id: "exp-011", projectId: "pr-ai-lab", category: ExpenseCategory.Equipment, amount: 8000, description: "GPU服务器租赁", date: "2026-04-15", operatorId: "u-researcher" },
+  { id: "exp-012", projectId: "pr-ai-lab", category: ExpenseCategory.Service, amount: 4000, description: "云服务费用", date: "2026-05-01", operatorId: "u-researcher" }
 ];
 
 export const auditLogs: AuditLog[] = [

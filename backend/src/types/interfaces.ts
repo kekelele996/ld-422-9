@@ -1,4 +1,4 @@
-import type { HazardLevelValue, ProjectStatusValue, ReviewStatusValue, StorageConditionValue, UserRole } from "./enums.ts";
+import type { ExpenseCategoryValue, HazardLevelValue, ProjectStatusValue, ReviewStatusValue, StorageConditionValue, UserRole } from "./enums.ts";
 
 export type User = { id: string; name: string; role: UserRole };
 export type ResearchProject = {
@@ -59,5 +59,15 @@ export type ProjectMember = {
   userId: string;
   role: "PI" | "SubPI" | "Researcher" | "Student" | "Assistant";
   joinedAt: string;
+};
+export type ExpenseRecord = {
+  id: string;
+  projectId: string;
+  category: ExpenseCategoryValue;
+  amount: number;
+  description: string;
+  date: string;
+  operatorId: string;
+  receiptUrl?: string;
 };
 export type AuditLog = { id: string; actorId: string; action: string; entity: string; entityId: string; createdAt: string };

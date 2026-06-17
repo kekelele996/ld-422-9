@@ -7,6 +7,7 @@ const required = [
   "src/api/reagent.ts",
   "src/api/reagentUsage.ts",
   "src/api/member.ts",
+  "src/api/expense.ts",
   "src/stores/projectStore.ts",
   "src/stores/experimentStore.ts",
   "src/stores/reagentStore.ts",
